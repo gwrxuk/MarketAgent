@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --neon-cyan: #00f5ff;
+    --neon-pink: #ff00ff;
+    --neon-purple: #8b5cf6;
+    --neon-green: #00ff88;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 245, 255, 0.3) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 245, 255, 0.3);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 245, 255, 0.5);
+  }
+
+  ::selection {
+    background-color: rgba(0, 245, 255, 0.3);
+    color: white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass-light backdrop-blur-glass border border-white/10 rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-glass-medium hover:border-neon-cyan/30 hover:shadow-neon-cyan;
+  }
+
+  .neon-border {
+    @apply border border-neon-cyan/30 shadow-neon-cyan;
+  }
+
+  .neon-text {
+    @apply text-neon-cyan drop-shadow-[0_0_10px_rgba(0,245,255,0.5)];
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-neon-cyan to-neon-purple text-dark-950 font-semibold rounded-lg
+           transition-all duration-300 hover:shadow-neon-cyan hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border border-neon-cyan/50 text-neon-cyan rounded-lg
+           transition-all duration-300 hover:bg-neon-cyan/10 hover:shadow-neon-cyan;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-gray-400 rounded-lg transition-all duration-200
+           hover:text-white hover:bg-white/5;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-dark-800/50 border border-white/10 rounded-lg text-white
+           placeholder-gray-500 focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30
+           transition-all duration-200;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-gray-400 hover:text-white transition-colors duration-200 relative
+           after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-neon-cyan
+           after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply nav-link text-white after:w-full;
+  }
+
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+
+  .node-card {
+    @apply p-4 bg-dark-800/80 backdrop-blur-sm border border-white/10 rounded-xl
+           transition-all duration-200 hover:border-neon-cyan/30;
+  }
+
+  .workflow-node {
+    @apply px-4 py-3 bg-dark-800 border-2 rounded-xl shadow-lg
+           transition-all duration-200 cursor-pointer
+           hover:shadow-neon-cyan/20;
+  }
+
+  .workflow-node-trigger {
+    @apply workflow-node border-neon-green/50 bg-gradient-to-br from-neon-green/10 to-transparent;
+  }
+
+  .workflow-node-data {
+    @apply workflow-node border-neon-cyan/50 bg-gradient-to-br from-neon-cyan/10 to-transparent;
+  }
+
+  .workflow-node-analysis {
+    @apply workflow-node border-neon-purple/50 bg-gradient-to-br from-neon-purple/10 to-transparent;
+  }
+
+  .workflow-node-action {
+    @apply workflow-node border-neon-orange/50 bg-gradient-to-br from-neon-orange/10 to-transparent;
+  }
+
+  .workflow-node-notify {
+    @apply workflow-node border-neon-pink/50 bg-gradient-to-br from-neon-pink/10 to-transparent;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink bg-clip-text text-transparent;
+  }
+
+  .animate-gradient-x {
+    animation: gradient-x 15s ease infinite;
+    background-size: 400% 400%;
+  }
+
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+/* React Flow customizations */
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(0, 245, 255, 0.5);
+  stroke-width: 2;
+}
+
+.react-flow__edge-path:hover {
+  stroke: rgba(0, 245, 255, 0.8);
+}
+
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: #1a1a2e;
+  border: 2px solid rgba(0, 245, 255, 0.5);
+}
+
+.react-flow__handle:hover {
+  background: rgba(0, 245, 255, 0.3);
+}
+
+.react-flow__background {
+  background-color: #0a0a0f;
+}
+
+.react-flow__controls-button {
+  background: #1a1a2e;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  color: white;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(0, 245, 255, 0.1);
+}
+
+.react-flow__minimap {
+  background: #0f0f1a;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+}
+
